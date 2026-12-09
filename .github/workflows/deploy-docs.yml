@@ -38,15 +38,16 @@ jobs:
         run: pnpm build
 
       - name: Build Storybook
+        working-directory: apps/conchi-app
         run: pnpm build-storybook --config-dir .storybook --output-dir storybook-static
 
       - name: Verify Storybook output is non-empty
-        run: test -n "$(ls -A storybook-static)"
+        run: test -n "$(ls -A apps/conchi-app/storybook-static)"
 
       - name: Merge Storybook into Docusaurus output
         run: |
           mkdir -p docs/build/storybook
-          cp -r storybook-static/. docs/build/storybook/
+          cp -r apps/conchi-app/storybook-static/. docs/build/storybook/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

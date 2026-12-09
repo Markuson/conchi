@@ -42,7 +42,8 @@ jobs:
         run: pnpm build
 
       - name: Build Storybook
+        working-directory: apps/conchi-app
         run: pnpm build-storybook --config-dir .storybook --output-dir storybook-static
 
       - name: Verify Storybook output is non-empty
-        run: test -n "$(ls -A storybook-static)"
+        run: test -n "$(ls -A apps/conchi-app/storybook-static)"

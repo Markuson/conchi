@@ -3,6 +3,15 @@ name: Deploy App
 on:
   push:
     branches: [main, master]
+    # Only app changes (or shared tooling the app build depends on) ship a new
+    # APK to testers — backend or docs commits must not trigger a distribution.
+    paths:
+      - 'apps/conchi-app/**'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
+      - 'pnpm-workspace.yaml'
+      - 'patches/**'
+      - '.github/workflows/deploy-app.yml'
 
 concurrency:
   group: deploy-app-${{ github.ref }}
@@ -37,12 +46,12 @@ jobs:
       - name: Decode signing keystore
         env:
           RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-        run: echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+        run: echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > apps/conchi-app/android/app/release.keystore
 
       - name: Decode google-services.json
         env:
           GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
-        run: echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > android/app/google-services.json
+        run: echo "$GOOGLE_SERVICES_JSON_BASE64" | base64 -d > apps/conchi-app/android/app/google-services.json
 
       - name: Build release APK
         env:
@@ -50,7 +59,7 @@ jobs:
           MYAPP_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           MYAPP_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          cd android
+          cd apps/conchi-app/android
           chmod +x gradlew
           ./gradlew assembleRelease -PVERSION_CODE=${{ github.run_number }}
 
@@ -61,7 +70,7 @@ jobs:
         run: |
           echo "$FIREBASE_SERVICE_ACCOUNT" > /tmp/firebase-service-account.json
           pnpm dlx firebase-tools@latest appdistribution:distribute \
-            android/app/build/outputs/apk/release/app-release.apk \
+            apps/conchi-app/android/app/build/outputs/apk/release/app-release.apk \
             --app "1:755020602836:android:826855b142f4398c9fca41" \
             --groups "testers" \
             --release-notes "Automated build from ${{ github.sha }}"
@@ -71,4 +80,4 @@ jobs:
       # sole distribution channel.
       - name: Clean up secrets from disk
         if: always()
-        run: rm -f android/app/release.keystore android/app/google-services.json /tmp/firebase-service-account.json
+        run: rm -f apps/conchi-app/android/app/release.keystore apps/conchi-app/android/app/google-services.json /tmp/firebase-service-account.json

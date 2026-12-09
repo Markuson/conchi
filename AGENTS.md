@@ -1,9 +1,10 @@
-<!-- bmad:context -->
-<!-- Verified 2026-08-25 against 02636a8d148c1a14e288a38a7856d74ebe3309ac. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
-
 ## Conchi
 
-Bare React Native mobile app — mobile interface to Conchita, a self-hosted AI accounting agent (n8n + PostgreSQL + Google Drive). TypeScript 5.x strict, pnpm 12.x, Zustand 5, MMKV, Reanimated, expo-notifications (FCM). Planning artifacts in `_bmad-output/planning-artifacts/`; read the architecture spine before touching any source.
+Monorepo for Conchi — mobile interface to Conchita, a self-hosted AI accounting agent (n8n + PostgreSQL + Google Drive today; a Python backend replacing n8n is planned). pnpm 12.x workspace for JS; one BMad install for the whole product. Planning artifacts in `_bmad-output/planning-artifacts/`; read the architecture spine before touching any source.
+
+- `apps/conchi-app/` — bare React Native app; its own `AGENTS.md` holds app conventions and pitfalls.
+- `docs/` — Docusaurus site (the app's Storybook is merged in at deploy time).
+- `apps/conchi-backend/` — not created yet; lands with its first story once the backend brief and architecture exist.
 
 ## Policy
 
@@ -19,31 +20,29 @@ Bare React Native mobile app — mobile interface to Conchita, a self-hosted AI 
 - Architecture spine (read before writing source): `_bmad-output/planning-artifacts/architecture/architecture-conchi-2026-08-23/ARCHITECTURE-SPINE.md`
 - UX spec: `_bmad-output/planning-artifacts/ux-designs/ux-conchi-2026-08-22/EXPERIENCE.md`
 - Epics and stories: `_bmad-output/planning-artifacts/epics.md`
-- All user-visible strings: `src/lib/i18n/locales/ca.ts` (source of truth); future languages add a sibling file with identical keys
-- CI: `.github/workflows/` — `pr-gate.yml` (lint + typecheck + unit + Detox E2E), `deploy-app.yml` (Firebase App Distribution), `deploy-docs.yml` (GitHub Pages)
+- **Source paths in planning and implementation artifacts (`src/…`, `android/…`, `e2e/…`) predate the monorepo and are relative to `apps/conchi-app/`.** Historical specs are not rewritten.
+- CI: `.github/workflows/` — `pr-gate.yml` (lint + typecheck + unit tests + docs and Storybook builds), `deploy-app.yml` (Firebase App Distribution, app changes only), `deploy-docs.yml` (GitHub Pages)
 
 ## Running and verifying
 
-TODO — exact commands established in Epic 1 Story 1.1 (project skeleton). Verify and update this block on first refresh after skeleton lands.
+From the repo root (scripts delegate to the app with `pnpm --filter conchi-app`):
 
-- Detox E2E runs on Android emulator — start the emulator before running the suite.
-- CI runs typecheck separately from the test script; both must pass on every PR.
+- `pnpm install` — whole workspace; dependencies are hoisted to the root `node_modules` (`nodeLinker: hoisted`).
+- `pnpm lint` · `pnpm typecheck` · `pnpm test:unit` · `pnpm build-storybook`
+- `(cd docs && pnpm build)` — docs site.
+- The pre-commit hook runs `pnpm lint && pnpm typecheck`. CI runs typecheck separately from the test script; both must pass on every PR.
 - After moving files or changing imports, run `pnpm lint` before committing.
+
+App-only commands (Android build, Detox, Metro) are in `apps/conchi-app/AGENTS.md`.
 
 ## Conventions that differ from defaults
 
-- **`components/` has no imports from `features/` or `store/`** — a component that needs store or API access gets a companion hook co-located in its feature folder instead.
-- **`store/referenceData.ts`** is the only store-level slice with business data; `features/settings/` is the sole writer. All other features read from it.
-- **All user-visible strings go through `t()` — no string literals in JSX.** Keys are English and namespaced (`home.header.total`, `entry.fab.write`); values are Catalan in V1. Enforced by `eslint-plugin-i18next` in the pre-commit hook. Conchi personality copy lives in the `conchi` namespace of the locale file, not in a separate constants file.
-- **Icons: `@tabler/icons-react-native`, explicit named imports only** — never barrel imports (`import { IconHome } from '@tabler/icons-react-native'`, not `import * as Icons`).
 - **Branch naming:** `story/N.M-short-slug` for story work · `fix/short-slug` for bug fixes · `dev/short-slug` for quick experiments.
 - **PR title:** `[conchi] Clear concise description`.
+- **Shared pnpm config stays at the root:** `packageManager`, `patchedDependencies` (with `patches/`), `allowBuilds` and `nodeLinker` live in the root `package.json`/`pnpm-workspace.yaml`; app packages never declare them.
+- **Paths into `node_modules` from the app point at the repo root** (`../../../node_modules` from `android/`, `../../../../node_modules` from `android/app/`, `monorepoRoot` in `metro.config.js`) — never at an app-local `node_modules`, which doesn't exist under hoisting.
 
 ## Known pitfalls
 
-- **UX spec shows "Endpoint SSE" in Settings CONNEXIÓ** — superseded by the architecture (AD-15). Settings has exactly two fields: webhook base URL and auth secret. No SSE field.
-- **`lib/fcm/` must not import from `features/`** — the FCM bridge is a typed event emitter only; feature callbacks register on it from the app shell (see AD-3).
 - **No staging instance — all submissions hit the live `contable` DB.** Prefix the `description` field of every test entry with `TEST`. At the end of any session that submitted test data, list all submitted entries so Marc can clean them up manually.
-- **Entries are never optimistic** — only confirmed FCM `round_trip_result` responses enter the entry list. Contexts use optimistic local update (MMKV + store); entries do not.
-
-<!-- /bmad:context -->
+- **`.gitignore` patterns with a slash in the middle are anchored to the file that declares them** — app paths (`android/app/release.keystore`, `android/**/google-services.json`…) belong in `apps/conchi-app/.gitignore`, not the root one. A misplaced pattern silently stops ignoring secrets.
