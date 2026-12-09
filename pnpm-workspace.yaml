@@ -1,5 +1,6 @@
 packages:
   - '.'
+  - 'apps/*'
   - 'docs'
 nodeLinker: hoisted
 # Native/postinstall build scripts required by the toolchain (Detox's native

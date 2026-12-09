@@ -86,7 +86,6 @@ module.exports = {
     '__mocks__/',
     'android/',
     'ios/',
-    'docs/',
     '.storybook/',
     'storybook-static/',
     'metro.config.js',

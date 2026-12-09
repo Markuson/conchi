@@ -26,7 +26,6 @@ module.exports = {
     '/e2e/',
     '/android/',
     '/ios/',
-    '/docs/',
   ],
   // Reanimated v4 (first use in Story 2.3) ships its own Jest module resolver
   // (`react-native-reanimated/jest/resolver.js`, chaining to

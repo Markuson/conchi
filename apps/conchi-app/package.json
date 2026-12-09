@@ -1,8 +1,7 @@
 {
-  "name": "conchi",
+  "name": "conchi-app",
   "version": "0.0.1",
   "private": true,
-  "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
   "engines": {
     "node": ">= 22.11.0"
   },
@@ -12,7 +11,6 @@
     "ios": "react-native run-ios",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "prepare": "husky",
     "test:unit": "jest",
     "test:e2e": "detox test --configuration android.emu.debug --config-path e2e/detox.config.js",
     "storybook": "storybook dev -p 7007",
@@ -67,7 +65,6 @@
     "eslint": "^8.57.1",
     "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-react-native": "^5.0.0",
-    "husky": "^9.1.7",
     "jest": "^29.6.3",
     "prettier": "2.8.8",
     "react-dom": "19.2.3",
