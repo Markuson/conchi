@@ -27,7 +27,7 @@ is an additional interface, not a replacement.
 ## Prerequisites
 
 - Node `>= 22.11.0`
-- pnpm `11.x` (`packageManager` in `package.json` pins `pnpm@11.9.0` — `corepack enable` will pick it up automatically)
+- pnpm `12.x` (`packageManager` in `package.json` pins `pnpm@12.18.0` — `corepack enable` will pick it up automatically)
 - Android Studio + an emulator/device for `pnpm android` and `pnpm test:e2e`
 - JDK 17 for local Android builds (CI installs this itself)
 - Android SDK configured — either `ANDROID_HOME` set, or an `android/local.properties`
