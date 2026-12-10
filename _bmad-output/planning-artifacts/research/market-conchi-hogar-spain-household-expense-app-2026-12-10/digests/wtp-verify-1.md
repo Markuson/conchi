@@ -1,0 +1,5 @@
+# WTP: landing spot-check (lead, normal validation)
+
+Accessed 2026-12-10.
+- INE ECV 2025: 36.4% of households cannot afford an unexpected expense (35.8% in 2024); 8.5% reach month-end "with great difficulty"; 32.2% cannot afford a week's holiday. Confirmed against the INE release (published 2026-02-05) and Idealista's coverage. **verified**. https://www.ine.es/dyngs/Prensa/es/ECV2025.htm ; https://www.idealista.com/news/node/883323
+- Freemium download-to-paid of about 2%: RevenueCat is the only mobile source (2.1% global; 2.0% Western Europe). ChartMogul's SaaS Conversion Report puts "good" freemium self-serve conversion at 3–5%. It is a different publisher and different data, and agrees on the order of magnitude. **verified within tolerance**; the mobile-specific figure still comes from a single vendor. Adapty's 59.2% trial-to-paid measures trial funnels and is not comparable. https://chartmogul.com/reports/saas-conversion-report/ ; https://adapty.io/state-of-in-app-subscriptions-report/

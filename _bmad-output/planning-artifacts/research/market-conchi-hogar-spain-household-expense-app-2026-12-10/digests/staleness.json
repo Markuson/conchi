@@ -1,0 +1,148 @@
+{
+  "today": "2026-12-10",
+  "claims": [
+    {
+      "claim": "[1] No established PFM app in Spain shows AI receipt capture; Wallet OCR c",
+      "class": "feature",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[2] Spend Smart (Exypnos) ES: AI receipt scan + family budgets; Single 5.9",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[3] Fintonic profitable summer 2025, pivoting to credit products; new ex-S",
+      "class": "traction",
+      "pub_date": "2026-08",
+      "recheck": "2027-02-01",
+      "stale": false
+    },
+    {
+      "claim": "[4] Money Manager ES 2.49/mo 21.49/yr; Bankin' Plus+ 4.99/mo 39.99/yr; Emm",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[5] No consumer app in Spain ingests invoices from the email inbox; only B",
+      "class": "feature",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[24] INE ECV 2025: 36.4% of households cannot afford an unexpected expense;",
+      "class": "behavior",
+      "pub_date": "2026-02",
+      "recheck": "2028-02-01",
+      "stale": false
+    },
+    {
+      "claim": "[22] Freemium median download-to-paid D35 ~2.1% (hard paywall 10.7%); W. Eu",
+      "class": "benchmark",
+      "pub_date": "2026-03",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[21] W. Europe median yearly price ~$40; plan mix 41% monthly / 35% yearly;",
+      "class": "benchmark",
+      "pub_date": "2026-03",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[19] Spendee ES 6.99/mo, 39.99/yr (App Store ES + Finantres)",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[29] Monarch and YNAB bill per household; partners at no extra cost",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[26] ~70% of Spanish mobile users on Android, tied by AppsFlyer to price se",
+      "class": "behavior",
+      "pub_date": "2026-04",
+      "recheck": "2028-04-01",
+      "stale": false
+    },
+    {
+      "claim": "[37] Claude Haiku 5.5 $0.10 in / $0.50 out per MTok (prompts ≤100k); batch ",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[40] Gemini 3.x images cost 280/560/1120/2240 tokens by media_resolution (d",
+      "class": "pricing",
+      "pub_date": "2026-05",
+      "recheck": "2026-08-01",
+      "stale": true
+    },
+    {
+      "claim": "[39] Gemini 3.1 Flash-Lite $0.25/$1.50; Gemini 3.8/3.6 Flash $0.75/$3.75 do",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[41] gpt-5-mini $0.25/$2.00 deprecated; gpt-5.4-nano $0.20/$1.25",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[43] Textract AnalyzeExpense $0.01/page; Veryfi $0.08 receipt/$0.16 invoice",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[52] Google Play EEA auto-renewing subscriptions: 10% service fee + 5% bill",
+      "class": "regulatory",
+      "pub_date": "2026-06",
+      "recheck": "2026-12-01",
+      "stale": true
+    },
+    {
+      "claim": "[50] Apple EU IAP commission 26%, 15% for Small Business Program and subscr",
+      "class": "regulatory",
+      "pub_date": "2026-08",
+      "recheck": "2027-02-01",
+      "stale": false
+    },
+    {
+      "claim": "[53] Apple commission applies to VAT-exclusive price (forum worked example,",
+      "class": "regulatory",
+      "pub_date": "2026-12",
+      "recheck": "2027-06-01",
+      "stale": false
+    },
+    {
+      "claim": "[46] Cloudflare R2 $0.015/GB-mo, $0.0185 from 2027-01-01; egress free",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    }
+  ],
+  "stale_count": 2,
+  "earliest_recheck": "2026-08-01",
+  "no_window_classes": []
+}

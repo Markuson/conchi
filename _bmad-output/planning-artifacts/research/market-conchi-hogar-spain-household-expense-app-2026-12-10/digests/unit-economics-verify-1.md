@@ -1,0 +1,8 @@
+# Unit economics: landing spot-check (lead, normal validation)
+
+Accessed 2026-12-10.
+- Claude Haiku 5.5 at $0.10/$0.50 per MTok (≤100k prompt): read on the official Anthropic pricing page by two independent researcher passes (r1, r2). Primary source. **verified**.
+- Google Play EEA subscriptions at 10% service fee + 5% billing fee from 2026-06-30: the Android Developers Blog (2026-06) confirms "10% service fee also applies to all auto-renewing subscriptions" and "billing fee is set at 5%" in the US/EEA/UK. One older help page still lists 15% for subscriptions (pre-change). **verified**. https://android-developers.googleblog.com/2026/06/play-expanded-billing.html ; https://support.google.com/googleplay/android-developer/answer/112622
+- Apple commission base relative to VAT: a developer-forum worked example (DE €100 → €71.43 = 100/1.19×0.85) shows the commission is taken on the VAT-exclusive price, and an accepted answer says proceeds are net of commission and VAT, since EU buyers purchase from Apple Ireland. RevenueCat's docs word the order differently ("Apple applies VAT to post-commission revenue"). Sources disagree on wording. The worked example is the strongest evidence. Status **verified at medium confidence**. https://developer.apple.com/forums/thread/774144 ; https://developer.apple.com/forums/thread/728569 ; https://www.revenuecat.com/docs/dashboard-and-metrics/taxes-and-commissions
+- Gemini 3.x "258 tokens/tile" (r1 snippet) is **overturned** by official media_resolution docs (280/560/1,120/2,240).
+- gpt-5-mini: price correct, but the model is deprecated. Planning basis moves to gpt-5.4-nano / gpt-5.6-luna.
