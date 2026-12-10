@@ -47,15 +47,15 @@
       "claim": "[22] Freemium median download-to-paid D35 ~2.1% (hard paywall 10.7%); W. Eu",
       "class": "benchmark",
       "pub_date": "2026-03",
-      "recheck": "2027-03-01",
-      "stale": false
+      "recheck": "2026-06-01",
+      "stale": true
     },
     {
       "claim": "[21] W. Europe median yearly price ~$40; plan mix 41% monthly / 35% yearly;",
       "class": "benchmark",
       "pub_date": "2026-03",
-      "recheck": "2027-03-01",
-      "stale": false
+      "recheck": "2026-06-01",
+      "stale": true
     },
     {
       "claim": "[19] Spendee ES 6.99/mo, 39.99/yr (App Store ES + Finantres)",
@@ -140,9 +140,86 @@
       "pub_date": "2026-12",
       "recheck": "2027-03-01",
       "stale": false
+    },
+    {
+      "claim": "[62] Mistral OCR 4.1 $4/1k pages, $5/1k annotated pages; ZDR default for OC",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[64] OVHcloud serves Qwen3-VL-30B-A3B (Apache 2.0) at €0.13/€0.50 per MTok;",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[71] ReceiptBench: Gemini-3-Pro 0.737, Qwen3-VL-32B 0.675, Qwen3-VL-8B 0.65",
+      "class": "benchmark",
+      "pub_date": "2026-05",
+      "recheck": "2026-08-01",
+      "stale": true
+    },
+    {
+      "claim": "[72] gemini-2.5-flash-lite 85.3 vs Pro 87.5 on SROIE; 91.6 vs 92.7 on scann",
+      "class": "benchmark",
+      "pub_date": "2025-08",
+      "recheck": "2025-11-01",
+      "stale": true
+    },
+    {
+      "claim": "[74] Haiku 5.5 92% invoices all-fields-correct (n=87), 100% on net/tax/tota",
+      "class": "benchmark",
+      "pub_date": "2026-10",
+      "recheck": "2027-01-01",
+      "stale": false
+    },
+    {
+      "claim": "[79] Anthropic first-party API: inference_geo only global/us; no EU process",
+      "class": "regulatory",
+      "pub_date": "2026-12",
+      "recheck": "2027-06-01",
+      "stale": false
+    },
+    {
+      "claim": "[86] Haiku 5.5 on Bedrock only via EU geo profile eu.anthropic.claude-haiku",
+      "class": "regulatory",
+      "pub_date": "2026-10",
+      "recheck": "2027-04-01",
+      "stale": false
+    },
+    {
+      "claim": "[87] Bedrock data_retention_mode none: nothing stored, not shared with prov",
+      "class": "regulatory",
+      "pub_date": "2026-12",
+      "recheck": "2027-06-01",
+      "stale": false
+    },
+    {
+      "claim": "[82] Vertex AI EU region with disableCache and store=false meets ZDR; abuse",
+      "class": "regulatory",
+      "pub_date": "2026-12",
+      "recheck": "2027-06-01",
+      "stale": false
+    },
+    {
+      "claim": "[78] OpenRouter EU in-region routing requires Business plan, 8% fee on cred",
+      "class": "pricing",
+      "pub_date": "2026-12",
+      "recheck": "2027-03-01",
+      "stale": false
+    },
+    {
+      "claim": "[85] China has no EU adequacy decision; US adequacy via DPF (appeal C-703/2",
+      "class": "regulatory",
+      "pub_date": "2026-11",
+      "recheck": "2027-05-01",
+      "stale": false
     }
   ],
-  "stale_count": 2,
-  "earliest_recheck": "2026-08-01",
+  "stale_count": 6,
+  "earliest_recheck": "2025-11-01",
   "no_window_classes": []
 }
